@@ -1,0 +1,137 @@
+/* ===== Global reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #111;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* ===== Container ===== */
+.questions {
+    width: 600px;
+    max-width: 90%;
+}
+
+/* ===== Title with rainbow glow ===== */
+.title h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.3rem;
+    background: linear-gradient(90deg,
+        #ff0000, #ff7f00, #ffff00,
+        #00ff00, #0000ff, #4b0082, #8f00ff
+    );
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: rainbow-shift 4s linear infinite;
+}
+
+@keyframes rainbow-shift {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* ===== Question card with rainbow border ===== */
+.question {
+    background: #222;
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Rainbow border layer */
+.question::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 3px; /* thickness of rainbow border */
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        red, orange, yellow, green, blue, indigo, violet
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* Hover rainbow animation */
+.question:hover::before {
+    animation: rainbow-border 3s linear infinite;
+}
+
+@keyframes rainbow-border {
+    to {
+        filter: hue-rotate(360deg);
+    }
+}
+
+/* ===== Title row ===== */
+.question-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.question-title p {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* ===== Toggle buttons ===== */
+.question-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.6rem;
+}
+
+.plus-icon i,
+.minus-icon i {
+    color: #fff;
+}
+
+.minus-icon {
+    display: none;
+}
+
+/* ===== Answer text ===== */
+.question-text {
+    display: none;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.question-text p {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+/* ===== When open ===== */
+.question.show-text .question-text {
+    display: block;
+}
+
+.question.show-text .plus-icon {
+    display: none;
+}
+
+.question.show-text .minus-icon {
+    display: inline;
+}
